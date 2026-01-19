@@ -1,0 +1,31 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Let Gateway resolve service instances from Eureka
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: bus-service
+          uri: lb://bus_service
+          predicates:
+            - Path=/bus/**
+        - id: coupon-service
+          uri: lb://coupon_service
+          predicates:
+            - Path=/coupons/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
